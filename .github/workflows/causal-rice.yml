@@ -1,0 +1,21 @@
+name: Causal Rice benchmark
+on:
+  push:
+    branches: [research/causal-rice-20261201]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==12.0.0 scikit-image==0.25.2
+      - run: python research/causal_rice/bench.py > results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: causal-rice-results
+          path: results.json
